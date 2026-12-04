@@ -7,9 +7,11 @@
 [![Tests](https://github.com/maximilienmoreau/MailerForm/actions/workflows/ci.yml/badge.svg)](https://github.com/maximilienmoreau/MailerForm/actions/workflows/ci.yml)
 
 A React and TypeScript website presenting the MailerForm early-access product.
-It includes preset analysis demonstrations, an illustrative SDK example, plan
-comparisons, editorial guides, and separate invitation and newsletter requests.
-It does not implement an email delivery backend or operate a newsletter service.
+It includes preset analysis reports, an illustrative SDK example, plan comparisons,
+editorial guides, and separate invitation and newsletter requests. Each report
+shows findings for a sample email. Scenarios with issues show what changes when
+you apply the sample corrections. The site does not implement an email delivery
+backend or operate a newsletter service.
 
 ## Table of contents
 
@@ -117,7 +119,8 @@ Every public document contains the complete page content rendered from the same
 React components as the browser app, including homepage sections, legal policies, and
 guides. Motion components render their final animation state during the build so the
 content remains readable without JavaScript. HTML styles are not rewritten after rendering.
-The feature carousel exposes every feature without JavaScript and hides its inactive
+The workflow explorer uses keyboard-accessible tabs to switch between topics.
+Without JavaScript, the static page shows all topic details and hides the tab
 controls. All homepage sections render immediately in the browser, so searching the page
 and navigating to anchors do not depend on scrolling or viewport observers. Secondary
 pages retain route-based code splitting. Shared navigation, main landmarks, and footer

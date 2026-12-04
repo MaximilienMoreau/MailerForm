@@ -173,13 +173,15 @@ test('complete content remains readable without JavaScript', async ({ browser, b
   await page.goto(`${baseURL}/`)
   await expect(page.getByRole('heading', { name: 'Choose your early-access plan' })).toBeVisible()
   await expect(page.locator('#cta')).toContainText('Request early access')
-  for (const feature of features) {
-    await expect(
-      page.locator('#features').getByText(feature.description, { exact: true })
-    ).toBeVisible()
-    await expect(
-      page.locator('#features').getByText(feature.items.join(' · '), { exact: true })
-    ).toBeVisible()
+  for (const [index, feature] of features.entries()) {
+    const content =
+      index === 0
+        ? page.locator('#features').getByRole('tabpanel')
+        : page.getByRole('article', { name: feature.title, exact: true })
+    await expect(content.getByText(feature.description, { exact: true })).toBeVisible()
+    for (const item of feature.items) {
+      await expect(content.getByText(item, { exact: true })).toBeVisible()
+    }
   }
   await expect(page.getByRole('button', { name: 'Next feature' })).toBeHidden()
   await expect(page.getByRole('button', { name: 'Previous feature' })).toBeHidden()

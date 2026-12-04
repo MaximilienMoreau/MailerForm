@@ -44,7 +44,7 @@ export default function StreamSection() {
           initial="hidden"
           whileInView="visible"
           viewport={VP_SM}
-          className="grid lg:grid-cols-3 gap-6 items-start max-w-5xl mx-auto"
+          className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_8rem_minmax(0,1fr)] lg:gap-6 max-w-5xl mx-auto"
         >
           {/* Transactional */}
           <motion.div variants={staggerItem} className="card border-sky-500/20 bg-sky-500/[0.03]">
@@ -87,25 +87,14 @@ export default function StreamSection() {
             </div>
           </motion.div>
 
-          {/* Divider */}
           <motion.div
             variants={staggerItem}
-            className="flex flex-col items-center justify-center py-2 lg:py-0"
-            aria-hidden
+            className="flex items-center justify-center gap-3 self-center lg:flex-col lg:text-center"
           >
-            <div className="w-px h-8 bg-linear-to-b/srgb from-transparent via-white/10 to-transparent lg:hidden" />
-            <div className="hidden lg:flex flex-col items-center gap-3 w-full">
-              <div className="h-px w-full bg-linear-to-r/srgb from-sky-500/20 via-white/10 to-orange-500/20" />
-              <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
-                <GitBranch size={16} className="text-gray-400" />
-              </div>
-              <p className="text-xs text-gray-400 text-center leading-relaxed">
-                Isolated IP pools &amp;
-                <br />
-                independent reputation
-              </p>
-              <div className="h-px w-full bg-linear-to-r/srgb from-sky-500/20 via-white/10 to-orange-500/20" />
+            <div className="grid size-10 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5">
+              <GitBranch size={16} className="text-gray-400" aria-hidden />
             </div>
+            <p className="text-xs leading-relaxed text-gray-400">Independent reputation tracking</p>
           </motion.div>
 
           {/* Marketing */}

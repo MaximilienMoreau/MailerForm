@@ -10,13 +10,28 @@ const examples = [
   },
   {
     name: 'Authentication issue',
+    correction: {
+      subject: 'Reset your password',
+      checks: [
+        'DKIM signing domain now aligns with the From domain.',
+        'DMARC alignment: failed → passed.',
+      ],
+    },
     subject: 'Reset your password',
     score: 42,
-    issue: 'The signing domain does not align with the From address. The sample DMARC check fails.',
+    issue:
+      'Neither the SPF-authenticated domain nor the DKIM signing domain aligns with the From domain. The sample DMARC check fails.',
     fix: 'Align your DKIM signing domain with the From domain and verify the DNS record before sending.',
   },
   {
     name: 'Risky content',
+    correction: {
+      subject: 'Your rewards balance',
+      checks: [
+        'Shortened link replaced with a direct link to the sender’s domain.',
+        'Readable text and a plain-text alternative added.',
+      ],
+    },
     subject: 'URGENT: claim your guaranteed reward',
     score: 61,
     issue: 'The message combines a misleading subject, a shortened link, and an image-only body.',
@@ -29,6 +44,7 @@ export default function AnalyzerDemo() {
   const [corrected, setCorrected] = useState(false)
   const id = useId()
   const example = examples[selected]
+  const correction = corrected ? example.correction : undefined
   return (
     <div
       id="analyzer-demo"
@@ -65,28 +81,35 @@ export default function AnalyzerDemo() {
       <div aria-live="polite" aria-atomic="true" className="mt-5 space-y-4">
         <p className="text-sm text-gray-300">
           <span className="text-gray-400">Subject: </span>
-          {corrected ? 'Updated sample email' : example.subject}
+          {correction?.subject ?? example.subject}
         </p>
-        <p className="text-4xl font-bold text-white">
-          {corrected ? 94 : example.score}
-          <span className="text-sm font-normal text-gray-400"> / 100 sample score</span>
-        </p>
-        <div>
-          <h4 className="text-sm font-semibold text-white">
-            {corrected ? 'Checks after correction' : 'Findings'}
-          </h4>
-          <p className="mt-1 text-sm text-gray-400">
-            {corrected
-              ? 'The sample now passes the illustrated checks. Real messages still require analysis and delivery monitoring.'
-              : example.issue}
-          </p>
-        </div>
-        <div>
-          <h4 className="text-sm font-semibold text-brand-300">Recommended action</h4>
-          <p className="mt-1 text-sm text-gray-300">{example.fix}</p>
-        </div>
+        {correction ? (
+          <div>
+            <h4 className="text-sm font-semibold text-white">Checks after correction</h4>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-300">
+              {correction.checks.map((check) => (
+                <li key={check}>{check}</li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <>
+            <p className="text-4xl font-bold text-white">
+              {example.score}
+              <span className="text-sm font-normal text-gray-400"> / 100 sample score</span>
+            </p>
+            <div>
+              <h4 className="text-sm font-semibold text-white">Findings</h4>
+              <p className="mt-1 text-sm text-gray-400">{example.issue}</p>
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold text-brand-300">Recommended action</h4>
+              <p className="mt-1 text-sm text-gray-300">{example.fix}</p>
+            </div>
+          </>
+        )}
       </div>
-      {selected !== 0 && (
+      {example.correction && (
         <button
           type="button"
           onClick={() => setCorrected((value) => !value)}
