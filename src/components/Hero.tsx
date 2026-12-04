@@ -1,13 +1,9 @@
 import SiteLink from '@/components/SiteLink'
 import { motion } from '@/components/Motion'
-import { ArrowRight, CheckCircle2, Zap } from 'lucide-react'
+import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { fadeUp } from '@/lib/motion'
 
-const trust = [
-  'Authentication checks',
-  'Preview before sending',
-  'No payment to request access',
-] as const
+const trust = ['Sample authentication checks', 'No payment to request access'] as const
 
 export default function Hero() {
   return (
@@ -26,36 +22,19 @@ export default function Hero() {
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-24 pb-12 flex flex-col items-center text-center">
-        <motion.div
-          {...fadeUp(0)}
-          className="inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/20 rounded-full px-4 py-1.5 text-sm text-brand-400 font-medium mb-6 sm:mb-8"
-        >
-          <Zap size={13} fill="currentColor" aria-hidden />
-          Email infrastructure · Early access
-        </motion.div>
-
         <motion.h1
-          {...fadeUp(0.1)}
+          {...fadeUp(0)}
           className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.05] max-w-4xl sm:leading-none lg:leading-none"
         >
-          Check{' '}
-          <span className="text-transparent bg-clip-text bg-linear-to-r/srgb from-brand-400 to-sky-400">
-            delivery risks
-          </span>{' '}
-          before sending.
-          <br />
-          <span className="text-transparent bg-clip-text bg-linear-to-r/srgb from-brand-400 to-sky-400">
-            Send
-          </span>{' '}
-          with confidence.
+          Check your email before you send it.
         </motion.h1>
 
         <motion.p
           {...fadeUp(0.2)}
           className="mt-6 text-lg sm:text-xl text-gray-400 max-w-2xl leading-relaxed sm:leading-7"
         >
-          Inspect authentication and content, fix delivery risks, then send through one API. Try the
-          sample analysis and request early access.
+          See how MailerForm flags authentication and content issues in sample emails. Request early
+          access to discuss analysis and sending through the API.
         </motion.p>
 
         <motion.div
@@ -78,8 +57,8 @@ export default function Hero() {
             Request early access
             <ArrowRight size={16} aria-hidden />
           </SiteLink>
-          <SiteLink href="#deliverability" className="btn-secondary text-base px-8 py-3.5">
-            See how it works
+          <SiteLink href="#analyzer-demo" className="btn-secondary text-base px-8 py-3.5">
+            View a sample report
           </SiteLink>
         </motion.div>
       </div>

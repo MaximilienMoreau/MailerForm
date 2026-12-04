@@ -13,7 +13,7 @@ export const sitePages = {
     path: '/',
     title: 'MailerForm: Email Infrastructure Platform',
     description:
-      'Analyze your email, correct delivery risks, and send through one API. Explore sample reports and request early access.',
+      'Explore sample email analysis reports and request early access to MailerForm’s analysis and sending API.',
   },
   about: { path: '/about', title: 'About MailerForm', description: productStatus.description },
   changelog: {

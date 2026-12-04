@@ -55,7 +55,7 @@ export const plans: readonly Plan[] = [
       '200,000 emails / month',
       '5 sending domains',
       'Transactional + Marketing streams',
-      'Unlimited pre-send analysis',
+      'Pre-send analysis limits to be confirmed',
       'CRM (up to 25k contacts)',
       'Automation workflows',
       'Webhooks',
@@ -82,7 +82,7 @@ export const plans: readonly Plan[] = [
       'Unlimited CRM contacts',
       'Advanced automation',
       'Custom webhooks & API rate limits',
-      'SLA + dedicated CSM',
+      'SLA and dedicated account support to be confirmed',
     ],
   },
 ]

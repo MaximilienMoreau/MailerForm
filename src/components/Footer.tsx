@@ -62,7 +62,7 @@ export default function Footer() {
               <span className="font-bold text-white">MailerForm</span>
             </Link>
             <p className="text-sm text-gray-400 leading-relaxed max-w-[200px] mb-6">
-              Email infrastructure platform built for modern SaaS teams.
+              Check email authentication and content before sending.
             </p>
             <div className="flex items-center gap-3">
               {socials.map((s) => (

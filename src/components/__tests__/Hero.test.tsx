@@ -28,18 +28,17 @@ describe('Hero', () => {
     )
   })
 
-  it('secondary CTA links to the deliverability section', () => {
+  it('secondary CTA links directly to the sample report', () => {
     renderHero()
-    expect(screen.getByRole('link', { name: /see how it works/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /view a sample report/i })).toHaveAttribute(
       'href',
-      '/#deliverability'
+      '/#analyzer-demo'
     )
   })
 
   it('renders trust badges', () => {
     renderHero()
-    expect(screen.getByText(/Authentication checks/)).toBeInTheDocument()
-    expect(screen.getByText(/Preview before sending/)).toBeInTheDocument()
+    expect(screen.getByText(/Sample authentication checks/)).toBeInTheDocument()
     expect(screen.getByText(/No payment to request access/i)).toBeInTheDocument()
   })
 })
